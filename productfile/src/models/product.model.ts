@@ -3,9 +3,9 @@ import {Entity, model, property} from '@loopback/repository';
 @model()
 export class Product extends Entity {
   @property({
-    type: 'number',
+    type: 'number', 
     id: true,
-    generated: true, 
+    generated: false,
   })
   id?: number;
 
@@ -21,14 +21,7 @@ export class Product extends Entity {
   })
   price: number;
 
-  [prop: string]: any;
-
   constructor(data?: Partial<Product>) {
     super(data);
   }
 }
-
-export interface ProductRelations {
-}
-
-export type ProductWithRelations = Product & ProductRelations;
