@@ -27,7 +27,6 @@ export class ProductController {
     public productRepository: ProductRepository,
   ) {}
 
-  /** 🔑 Verify JWT token and return userId */
   private async verifyToken(authHeader?: string): Promise<number> {
     if (!authHeader) throw new HttpErrors.Unauthorized('No token provided');
 
@@ -40,7 +39,6 @@ export class ProductController {
     }
   }
 
-  /** 🔑 Check ACL permissions */
   private async checkAccess(
     role: string,
     property: string,
@@ -53,7 +51,6 @@ export class ProductController {
     return acl.permission === 'ALLOW';
   }
 
-  /** 📌 Get all products */
   @get('/products')
   async getProducts(
     @inject(RestBindings.Http.REQUEST) req: Request,
@@ -69,7 +66,6 @@ export class ProductController {
     return {message: `Products list for ${role}`, products};
   }
 
-  /** 📌 Create a product */
   @post('/products')
   async createProduct(
     @inject(RestBindings.Http.REQUEST) req: Request,
@@ -86,7 +82,6 @@ export class ProductController {
     return {message: `Product created by ${role}`, product: newProduct};
   }
 
-  /** 📌 Get product by id */
   @get('/products/{id}')
   async getProductById(
     @inject(RestBindings.Http.REQUEST) req: Request,
@@ -103,7 +98,6 @@ export class ProductController {
     return {message: `Product details for ${role}`, product};
   }
 
-  /** 📌 Delete product */
   @del('/products/{id}')
   async deleteProduct(
     @inject(RestBindings.Http.REQUEST) req: Request,

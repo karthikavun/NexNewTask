@@ -39,10 +39,7 @@ export class Acl extends Entity {
   })
   property: string;
 
-  // Define well-known properties here
-
-  // Indexer property to allow additional data
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  
   [prop: string]: any;
 
   constructor(data?: Partial<Acl>) {
@@ -51,7 +48,6 @@ export class Acl extends Entity {
 }
 
 export interface AclRelations {
-  // describe navigational properties here
 }
 
 export type AclWithRelations = Acl & AclRelations;
